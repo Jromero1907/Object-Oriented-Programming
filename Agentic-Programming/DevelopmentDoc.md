@@ -1,19 +1,19 @@
-# Agnetic Programming Lab
+# Agentic Programming Lab
 ## C++ Task Manager Application
 
 ### 1. Project Purpose
 
-The purpose of this project is to develop a task managment application using C++ and Object-Oriented Programming (OOP) principles.
+The purpose of this project is to develop a task management application using C++ and Object-Oriented Programming (OOP) principles.
 
 The application will allow users to organize and manage their daily tasks through a simple menu-driven interface.
 
 ### Main Features
 
 - Add new tasks
-- View all exsisting tasks 
+- View all existing tasks 
 - Mark tasks as complete
 - Delete tasks
-- Exsit the application safely
+- Exit the application safely
 
 ### OOP Principles
 
@@ -76,3 +76,70 @@ The application will display:
 2. Clear separation of responsibilities between classes.
 3. Simple and easy-to-understand user interaction.
 4. Readable, organized, and maintainable C++ code.
+
+### 3. Object-Oriented Programming Class Design
+
+The Task Manager application will use three main C++
+classes: Task, TaskManager, and TaskUI.
+
+### Task Class
+
+The Task class represents an individual task.
+
+Responsibilities:
+- Store a unique task ID.
+- Store the task description.
+- Track whether the task is completed.
+- Provide methods to access task information.
+- Allow the completion status to be updated.
+
+### TaskManager Class
+
+The TaskManager class manages the collection of tasks.
+
+Responsibilities:
+- Add new tasks.
+- Retrieve and display task information through TaskUI.
+- Mark existing tasks as completed.
+- Delete tasks using their unique IDs.
+- Prevent operations on nonexistent tasks.
+
+### TaskUI Class
+
+The TaskUI class handles interaction with the user.
+
+Responsibilities:
+- Display the main menu.
+- Receive and validate user input.
+- Display task information.
+- Display confirmation and error messages.
+- Continue the menu until the user selects Exit.
+
+### Single Responsibility Principle (SRP)
+
+Each class will have one primary responsibility.
+
+Task stores information about an individual task.
+
+TaskManager handles task management operations.
+
+TaskUI handles communication with the user.
+
+Separating these responsibilities makes the program
+easier to maintain, test, and modify.
+
+### Interface Segregation Principle (ISP)
+
+The application will use focused interfaces to
+separate different task operations.
+
+ITaskReader will provide methods for retrieving tasks.
+
+ITaskWriter will provide methods for adding,
+completing, and deleting tasks.
+
+TaskManager will implement these interfaces.
+
+This design allows other classes to depend only on
+the operations they need instead of requiring
+one large interface containing every operation.

@@ -1,8 +1,24 @@
 #include "TaskManager.h"
 
 #include <algorithm>
+#include <cctype>
+
+namespace {
+
+bool isWhitespaceOnly(const std::string& text) {
+    return text.empty() || std::all_of(
+        text.begin(), text.end(), [](unsigned char character) {
+            return std::isspace(character) != 0;
+        });
+}
+
+}  // namespace
 
 int TaskManager::addTask(const std::string& description) {
+    if (isWhitespaceOnly(description)) {
+        return -1;
+    }
+
     const int taskId = nextId_++;
     tasks_.emplace_back(taskId, description);
     return taskId;

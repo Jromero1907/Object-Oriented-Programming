@@ -1,21 +1,42 @@
 #include "TaskUI.h"
 
+#include <cctype>
 #include <iostream>
 #include <limits>
+#include <stdexcept>
 #include <string>
 
 namespace {
 
 bool readInteger(const std::string& prompt, int& value) {
     std::cout << prompt;
-    if (std::cin >> value) {
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        return true;
+    std::string input;
+    if (!std::getline(std::cin, input)) {
+        return false;
     }
 
-    std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    return false;
+    try {
+        std::size_t parsedCharacters = 0;
+        const long long parsedValue = std::stoll(input, &parsedCharacters);
+
+        while (parsedCharacters < input.size() &&
+               std::isspace(static_cast<unsigned char>(input[parsedCharacters]))) {
+            ++parsedCharacters;
+        }
+
+        if (parsedCharacters != input.size() ||
+            parsedValue < std::numeric_limits<int>::min() ||
+            parsedValue > std::numeric_limits<int>::max()) {
+            return false;
+        }
+
+        value = static_cast<int>(parsedValue);
+        return true;
+    } catch (const std::invalid_argument&) {
+        return false;
+    } catch (const std::out_of_range&) {
+        return false;
+    }
 }
 
 }  // namespace
@@ -31,6 +52,11 @@ void TaskUI::run() {
 
         int choice = 0;
         if (!readInteger("Select an option: ", choice)) {
+            if (std::cin.eof()) {
+                std::cout << "\nInput ended. Exiting.\n";
+                return;
+            }
+
             std::cout << "Invalid input. Please enter a number from 1 to 5.\n";
             continue;
         }
@@ -56,6 +82,11 @@ void TaskUI::run() {
                 std::cout << "Invalid option. Please select a number from 1 to 5.\n";
                 break;
         }
+
+        if (std::cin.eof()) {
+            std::cout << "\nInput ended. Exiting.\n";
+            return;
+        }
     }
 }
 
@@ -71,14 +102,16 @@ void TaskUI::displayMenu() const {
 void TaskUI::addTask() {
     std::cout << "Enter task description: ";
     std::string description;
-    std::getline(std::cin, description);
-
-    if (description.empty()) {
-        std::cout << "Task description cannot be empty.\n";
+    if (!std::getline(std::cin, description)) {
         return;
     }
 
     const int taskId = writer_.addTask(description);
+    if (taskId < 0) {
+        std::cout << "Task description cannot be empty or whitespace-only.\n";
+        return;
+    }
+
     std::cout << "Task added with ID " << taskId << ".\n";
 }
 

@@ -143,3 +143,57 @@ TaskManager will implement these interfaces.
 This design allows other classes to depend only on
 the operations they need instead of requiring
 one large interface containing every operation.
+
+### 4. AI Agent Specifications
+
+The development process will use three specialized
+AI agents with separate responsibilities.
+
+#### Developer Agent
+
+- Reads the development document.
+- Implements the required C++ classes and interfaces.
+- Modifies code based on approved feedback.
+- Reports changes to the human programmer.
+
+Agent instructions: [Developer Agent](agents/Developer.md)
+
+#### Evaluator Agent
+
+- Reviews the Developer Agent's implementation.
+- Verifies that the code follows the requirements.
+- Evaluates the use of SRP and ISP.
+- Identifies design issues and recommends corrections.
+
+Agent instructions: [Evaluator Agent](agents/Evaluator.md)
+
+#### Tester Agent
+
+- Compiles and executes the application.
+- Tests valid and invalid user inputs.
+- Compares expected results with actual results.
+- Reports successful and failed test cases.
+
+Agent instructions: [Tester Agent](agents/Tester.md)
+
+### 5. Methods of Execution and Validation
+
+The human programmer will act as the software
+architect and oversee the development process.
+
+The development workflow will follow these steps:
+
+1. The Developer Agent implements the application.
+2. The Evaluator Agent reviews the implementation.
+3. The Tester Agent compiles and tests the application.
+4. The human programmer reviews the reports.
+5. The Developer Agent makes approved corrections.
+6. The evaluation and testing process is repeated.
+
+The application will be considered successful when
+all required features operate correctly, invalid
+inputs are handled safely, and the implementation
+follows the documented OOP design.
+
+The human programmer will approve major changes
+before they are committed to GitHub.

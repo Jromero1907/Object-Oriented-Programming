@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cctype>
+#include <limits>
+#include <unordered_set>
 
 namespace {
 
@@ -19,9 +21,48 @@ int TaskManager::addTask(const std::string& description) {
         return -1;
     }
 
+    if (nextId_ == std::numeric_limits<int>::max()) {
+        return -1;
+    }
+
     const int taskId = nextId_++;
     tasks_.emplace_back(taskId, description);
     return taskId;
+}
+
+bool TaskManager::restoreTasks(const std::vector<Task>& restoredTasks,
+                               int nextTaskId) {
+    std::unordered_set<int> ids;
+    int largestId = 0;
+
+    for (const Task& task : restoredTasks) {
+        if (task.getId() <= 0 || isWhitespaceOnly(task.getDescription()) ||
+            !ids.insert(task.getId()).second) {
+            return false;
+        }
+
+        largestId = std::max(largestId, task.getId());
+    }
+
+    if (nextTaskId < 0) {
+        if (largestId == std::numeric_limits<int>::max()) {
+            return false;
+        }
+        nextTaskId = largestId + 1;
+    }
+
+    if (nextTaskId <= largestId ||
+        nextTaskId >= std::numeric_limits<int>::max()) {
+        return false;
+    }
+
+    tasks_ = restoredTasks;
+    nextId_ = nextTaskId;
+    return true;
+}
+
+int TaskManager::getNextId() const {
+    return nextId_;
 }
 
 const std::vector<Task>& TaskManager::getTasks() const {
@@ -29,6 +70,10 @@ const std::vector<Task>& TaskManager::getTasks() const {
 }
 
 bool TaskManager::completeTask(int id) {
+    return setTaskCompleted(id, true);
+}
+
+bool TaskManager::setTaskCompleted(int id, bool completed) {
     const auto task = std::find_if(
         tasks_.begin(), tasks_.end(),
         [id](const Task& candidate) { return candidate.getId() == id; });
@@ -37,7 +82,7 @@ bool TaskManager::completeTask(int id) {
         return false;
     }
 
-    task->markCompleted();
+    task->setCompleted(completed);
     return true;
 }
 

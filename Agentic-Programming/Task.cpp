@@ -1,7 +1,7 @@
 #include "Task.h"
 
-Task::Task(int id, const std::string& description)
-    : id_(id), description_(description), completed_(false) {}
+Task::Task(int id, const std::string& description, bool completed)
+    : id_(id), description_(description), completed_(completed) {}
 
 int Task::getId() const {
     return id_;
@@ -17,4 +17,8 @@ bool Task::isCompleted() const {
 
 void Task::markCompleted() {
     completed_ = true;
+}
+
+void Task::setCompleted(bool completed) {
+    completed_ = completed;
 }

@@ -338,3 +338,296 @@ test cases to passing all 17 original test cases.
 This project demonstrates the importance of clear
 requirements, separate responsibilities, evaluation,
 testing, and human oversight in agentic programming.
+
+### 12. Third Development Iteration - Graphical Interface
+
+#### Instructor Feedback
+
+During the progress check-in on December 3, 2026,
+the instructor reviewed the C++ Task Manager application.
+
+The instructor suggested improving the application
+by adding a graphical, website-style interface instead
+of relying only on a text-based console interface.
+
+The existing application does not need to be restarted.
+The current implementation will be extended and
+modified to support the new design.
+
+#### Revised Project Purpose
+
+The C++ Task Manager will be expanded into an
+interactive Daily Focus Planner.
+
+The planner will provide a visually organized and
+user-friendly environment for managing daily tasks,
+priorities, routines, habits, and personal reflections.
+
+The design will focus on reducing visual clutter,
+making daily organization easier, and allowing users
+to interact with the application through buttons,
+checkboxes, and text fields.
+
+The existing C++ Task Manager functionality will
+remain part of the application.
+
+The graphical interface will communicate with the
+C++ backend to perform task management operations.
+
+The application will continue to demonstrate
+Object-Oriented Programming, the Single Responsibility
+Principle (SRP), and the Interface Segregation
+Principle (ISP).
+
+The Developer, Evaluator, and Tester agents will
+continue working together under the supervision
+of the human programmer.
+
+### 13. Expanded Application Features
+
+#### Morning Check-In
+- Medication or vitamins checklist.
+- Hydration reminder.
+- Nutrition reminder.
+- Stretching or movement checklist.
+- Positive mindset check-in.
+
+#### Top Three Priorities
+- Three editable priority fields.
+- Allow users to identify their most important
+  tasks for the day.
+
+#### Must Do Today
+- Add important daily tasks.
+- Mark individual tasks as completed.
+- Remove tasks when necessary.
+
+#### Tasks and To-Do List
+- Add new tasks.
+- View existing tasks.
+- Mark tasks as completed.
+- Delete tasks.
+- Display task completion progress.
+- Reuse the existing C++ TaskManager functionality.
+
+#### Brain Dump
+- Provide a text area for notes, thoughts, and ideas.
+- Allow users to edit their entries.
+
+#### Quick Wins
+- Create a checklist of small, achievable tasks.
+- Allow users to mark quick wins as completed.
+
+#### Water Tracker
+- Display eight interactive water droplets.
+- Allow users to record their daily water intake.
+- Display the current number of cups recorded.
+- Allow users to adjust their recorded intake.
+
+#### Movement Tracker
+- Walking checklist.
+- Stretching checklist.
+- Workout checklist.
+- Optional additional movement activity.
+
+#### Evening Reset
+- Record what went well during the day.
+- Record possible improvements for tomorrow.
+- Record personal accomplishments.
+- Identify priorities for the following day.
+
+#### Date and Data Management
+- Display the selected planner date.
+- Allow users to select different dates.
+- Save daily planner information between sessions.
+- Restore previously saved information.
+- Keep information for different dates separate.
+
+### 14. Website Interface Design
+
+The Daily Focus Planner will use a soft pastel
+design inspired by a daily focus checklist.
+
+The interface should resemble an interactive daily
+planner rather than a traditional business dashboard.
+
+#### Visual Requirements
+
+- Warm cream background.
+- Soft pastel section headers.
+- Rounded corners and subtle borders.
+- Simple and readable typography.
+- Decorative hearts and small icons.
+- Clearly labeled buttons and checkboxes.
+- Consistent spacing between sections.
+- Minimal visual clutter.
+- Responsive layout for different screen sizes.
+
+#### Color Palette
+
+| Section | Color | Hex Code |
+| --- | --- | --- |
+| Background | Warm Cream | #FCFAF5 |
+| Morning Check-In | Sage Green | #DCE4CE |
+| Top Three Priorities | Soft Peach | #F5D7CC |
+| Must Do Today | Butter Yellow | #F8E6C4 |
+| Tasks and To-Do List | Dusty Blue | #DBE5E7 |
+| Brain Dump | Soft Olive | #E5E6D9 |
+| Quick Wins | Lavender | #E9DDEE |
+| Water Tracker | Sky Blue | #D8E7EF |
+| Movement Tracker | Sage Green | #DCE4CE |
+| Evening Reset | Apricot | #F8E4D2 |
+
+#### Website Layout
+
+The website will display a centered title:
+
+My Daily Focus Planner
+
+The subtitle will display:
+
+Simple steps. Less overwhelm. More focus.
+
+A date selector will appear near the top of the page.
+
+The planner sections will be arranged in a
+three-column layout on larger screens and will
+adjust to smaller screens when necessary.
+
+A motivational message will appear at the bottom:
+
+You don't have to do it all. Just do what you can.
+
+#### Interactive Behavior
+
+- Checkboxes visually indicate completed activities.
+- Completed tasks display a strikethrough.
+- Text fields allow users to enter and edit information.
+- Add buttons create new tasks.
+- Delete buttons remove selected tasks.
+- Water droplets change color when selected.
+- Progress indicators update when tasks are completed.
+- Changing the date displays information for that date.
+- User information is saved between sessions.
+- Invalid input displays a clear error message.
+- All displayed controls must be functional.
+
+### 15. Technical Architecture and Data Storage
+
+The Daily Focus Planner will use a web-based
+interface connected to the existing C++ application.
+
+#### Frontend
+
+The graphical interface will use:
+
+- HTML for the website structure.
+- CSS for styling, colors, and responsive layout.
+- JavaScript for user interaction and communication
+  with the C++ backend.
+
+The visual design will follow the reference document:
+
+[Planner Design Reference](images/Planner-Design-Reference.pdf)
+
+#### Backend
+
+The C++17 backend will handle application logic,
+task management, validation, and data storage.
+
+A local web server and API will allow the website
+to communicate with the C++ application.
+
+The existing console application will be preserved
+as an alternative way to manage tasks.
+
+#### Existing Classes and Interfaces
+
+- Task: Stores individual task information.
+- TaskManager: Manages task operations.
+- TaskUI: Handles the original console interface.
+- ITaskReader: Provides task retrieval operations.
+- ITaskWriter: Provides task modification operations.
+
+#### Proposed Additional Classes
+
+- DailyPlanner: Manages daily priorities and routines.
+- HabitTracker: Manages water intake and movement.
+- Journal: Manages brain dump and evening reflections.
+- DataStorage: Saves and retrieves planner information.
+- WebServer: Handles communication between the
+  website and the C++ backend.
+
+The Developer Agent will review the existing code
+and propose the final class structure before
+implementing changes.
+
+#### Data Storage
+
+- Planner information will be stored locally.
+- Information will be organized by date.
+- Changes will be saved automatically.
+- Saved information will be restored when the
+  application is reopened.
+- Changing dates must not overwrite information
+  belonging to another date.
+- Missing or invalid data files must be handled safely.
+
+JSON is the proposed format for storing planner data.
+
+#### Application Constraints
+
+- Preserve the original Task Manager functionality.
+- Preserve the Single Responsibility Principle.
+- Preserve the Interface Segregation Principle.
+- Do not replace the C++ backend with JavaScript.
+- Do not require paid services or external accounts.
+- The application must run locally on the user's computer.
+- All interactive website controls must function.
+- Invalid inputs must be handled safely.
+- Existing source files must not be deleted unnecessarily.
+
+### 16. Application Branding and Identity
+
+The upgraded Daily Focus Planner will officially
+be named Little Steps.
+
+#### Application Name
+
+Little Steps
+
+#### Subtitle
+
+A daily planner for a busy mind
+
+#### Tagline
+
+Simple steps. Less overwhelm. More focus.
+
+#### Motivational Message
+
+Progress, not perfection.
+
+#### Branding Requirements
+
+- Display Little Steps as the main website title.
+- Display the subtitle directly beneath the title.
+- Display the tagline on a soft sage green banner.
+- Include the motivational message near the footer.
+- Use soft pastel colors and warm cream backgrounds.
+- Incorporate small decorative hearts and botanical
+  accents throughout the design.
+- Maintain a calming, welcoming, and organized
+  appearance.
+- Avoid excessive decorations and visual clutter.
+
+The branding should encourage users to focus on
+small accomplishments rather than completing
+everything perfectly.
+
+This branding supersedes the previous proposed
+website title, My Daily Focus Planner.
+
+All previously documented application features,
+technical requirements, and OOP principles remain
+unchanged.

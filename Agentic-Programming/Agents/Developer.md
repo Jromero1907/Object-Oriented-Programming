@@ -31,3 +31,60 @@ Implement and modify the C++ source code according to the specifications in Deve
 ## Expected Output
 
 Working C++ source files and a summary of changes.
+
+## Third Development Iteration - Website Upgrade
+
+The existing C++ Task Manager will be expanded into
+an interactive Daily Focus Planner based on
+instructor feedback.
+
+### Additional Responsibilities
+
+1. Read the updated DevelopmentDoc.md.
+2. Review the existing C++ source files.
+3. Review images/Planner-Design-Reference.pdf.
+4. Preserve the original Task Manager functionality.
+5. Develop the website using HTML, CSS, and JavaScript.
+6. Connect the website to the existing C++ backend.
+7. Implement the additional daily planner features.
+8. Implement local data storage organized by date.
+9. Preserve SRP and ISP throughout the application.
+10. Follow the documented visual design requirements.
+
+### Implementation Requirements
+
+- Use C++17 for the backend.
+- Maintain the original console application.
+- Create a responsive pastel-colored website.
+- Ensure all buttons, checkboxes, and text fields
+  are functional.
+- Reuse existing classes whenever possible.
+- Separate frontend and backend responsibilities.
+- Validate user input before storing information.
+- Save and restore daily planner information.
+
+### Additional Restrictions
+
+- Do not restart the project from scratch.
+- Do not replace the C++ backend with JavaScript.
+- Do not remove existing working functionality.
+- Do not install external dependencies without
+  human programmer approval.
+- Do not modify files outside Agentic-Programming.
+- Do not commit or push changes without approval.
+
+### Expected Output
+
+- A functional Daily Focus Planner website.
+- Updated C++ backend source files.
+- HTML, CSS, and JavaScript files.
+- Local data storage functionality.
+- Instructions for compiling and launching the website.
+- A summary of new and modified files.
+
+Before implementation, provide a detailed plan,
+including proposed classes, dependencies, file
+structure, and methods of connecting the website
+to the existing C++ backend.
+
+Wait for human programmer approval before proceeding.

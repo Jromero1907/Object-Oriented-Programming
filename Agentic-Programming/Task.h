@@ -5,12 +5,13 @@
 
 class Task {
 public:
-    Task(int id, const std::string& description);
+    Task(int id, const std::string& description, bool completed = false);
 
     int getId() const;
     const std::string& getDescription() const;
     bool isCompleted() const;
     void markCompleted();
+    void setCompleted(bool completed);
 
 private:
     int id_;

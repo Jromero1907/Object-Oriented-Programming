@@ -1,0 +1,11 @@
+# Local Daily Focus Planner data
+data/*
+!data/.gitkeep
+
+# Local build products
+task_manager
+task_manager-*
+daily_focus_planner
+daily_focus_planner-*
+*.app
+*.bin

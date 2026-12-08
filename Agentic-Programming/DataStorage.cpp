@@ -43,7 +43,8 @@ bool checklistFromJson(const json& value, ChecklistItem& item,
     }
 
     const std::string description = value.at("description").get<std::string>();
-    if (!allowEmptyDescription && isWhitespaceOnly(description)) {
+    if (isWhitespaceOnly(description) &&
+        (!allowEmptyDescription || !description.empty())) {
         return false;
     }
 
@@ -214,6 +215,7 @@ json recordToJson(const PlannerRecord& record) {
     }
 
     return json{
+        {"revision", record.revision()},
         {"morningCheckIn", morningToJson(record.morningCheckIn())},
         {"topThreePriorities", priorities},
         {"mustDoToday", mustDo},
@@ -244,6 +246,13 @@ bool recordFromJson(const std::string& date, const json& value,
     }
 
     PlannerRecord parsedRecord(date);
+    if (value.contains("revision")) {
+        if (!value.at("revision").is_number_unsigned()) {
+            return false;
+        }
+        parsedRecord.setRevision(
+            value.at("revision").get<std::uint64_t>());
+    }
     if (!morningFromJson(value.at("morningCheckIn"),
                          parsedRecord.morningCheckIn()) ||
         !habitTrackerFromJson(value.at("habitTracker"),

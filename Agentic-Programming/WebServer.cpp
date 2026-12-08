@@ -47,6 +47,12 @@ int WebServer::run() {
 
     server.set_error_handler([](const httplib::Request& request,
                                 httplib::Response& response) {
+        if (response.status != 404) {
+            // Route handlers already provided a specific error response.
+            // Preserve its status and body instead of replacing it.
+            return;
+        }
+
         if (request.path.rfind("/api/", 0) == 0) {
             response.set_content(
                 "{\"error\":\"The requested API route was not found.\"}",

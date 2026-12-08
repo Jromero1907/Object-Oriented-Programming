@@ -1,3 +1,4 @@
+#include "ApplicationPaths.h"
 #include "DailyPlanner.h"
 #include "DataStorage.h"
 #include "TaskManager.h"
@@ -5,6 +6,8 @@
 #include "WebServer.h"
 
 #include <iostream>
+#include <filesystem>
+#include <limits>
 #include <string>
 
 int runConsoleApplication() {
@@ -14,8 +17,9 @@ int runConsoleApplication() {
     return 0;
 }
 
-int runWebApplication() {
-    DataStorage storage("Agentic-Programming/data/planner-data.json");
+int runWebApplication(const ApplicationPaths& paths, int port,
+                      const std::filesystem::path& dataFile) {
+    DataStorage storage(dataFile.string());
     DailyPlanner planner(storage);
     const StorageLoadResult loadResult = planner.load();
 
@@ -26,8 +30,23 @@ int runWebApplication() {
         return 1;
     }
 
-    WebServer server(planner, "Agentic-Programming/web", 8080);
+    WebServer server(planner, paths.websiteDirectory().string(), port);
     return server.run();
+}
+
+bool parsePort(const std::string& text, int& port) {
+    try {
+        std::size_t parsedCharacters = 0;
+        const long long parsedPort = std::stoll(text, &parsedCharacters);
+        if (parsedCharacters != text.size() || parsedPort < 1 ||
+            parsedPort > 65535) {
+            return false;
+        }
+        port = static_cast<int>(parsedPort);
+        return true;
+    } catch (const std::exception&) {
+        return false;
+    }
 }
 
 int main(int argc, char* argv[]) {
@@ -35,10 +54,40 @@ int main(int argc, char* argv[]) {
         return runConsoleApplication();
     }
 
-    if (argc == 2 && std::string(argv[1]) == "--web") {
-        return runWebApplication();
+    bool webMode = false;
+    int port = 8080;
+    std::filesystem::path dataOverride;
+
+    for (int index = 1; index < argc; ++index) {
+        const std::string argument = argv[index];
+        if (argument == "--web") {
+            webMode = true;
+        } else if (argument == "--port" && index + 1 < argc) {
+            if (!parsePort(argv[++index], port)) {
+                std::cerr << "The port must be an integer from 1 to 65535.\n";
+                return 1;
+            }
+        } else if (argument == "--data" && index + 1 < argc) {
+            dataOverride = argv[++index];
+            if (dataOverride.empty()) {
+                std::cerr << "The data path cannot be empty.\n";
+                return 1;
+            }
+        } else {
+            std::cerr << "Usage: " << argv[0]
+                      << " [--web] [--port PORT] [--data DATA_FILE]\n";
+            return 1;
+        }
     }
 
-    std::cerr << "Usage: " << argv[0] << " [--web]\n";
-    return 1;
+    if (!webMode) {
+        std::cerr << "The --port and --data options require --web.\n";
+        return 1;
+    }
+
+    const ApplicationPaths paths = ApplicationPaths::fromExecutable(argv[0]);
+    const std::filesystem::path dataFile = dataOverride.empty()
+        ? paths.defaultDataFile()
+        : dataOverride;
+    return runWebApplication(paths, port, dataFile);
 }

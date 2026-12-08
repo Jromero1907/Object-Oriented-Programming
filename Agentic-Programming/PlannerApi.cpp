@@ -173,14 +173,36 @@ void PlannerApi::registerRoutes(httplib::Server& server) {
             return;
         }
 
+        std::uint64_t requestedRevision = 0;
+        bool validRevision = false;
+        try {
+            if (!body.contains("revision") ||
+                !body.at("revision").is_number_integer() ||
+                body.at("revision").get<long long>() < 0) {
+                validRevision = false;
+            } else {
+                requestedRevision = body.at("revision").get<std::uint64_t>();
+                validRevision = true;
+            }
+        } catch (const json::exception&) {
+            validRevision = false;
+        }
+        if (!validRevision) {
+            sendError(response, 400,
+                      "A non-negative planner revision is required.");
+            return;
+        }
+
         PlannerRecord record;
         if (!DataStorage::deserializeRecord(date, body, record)) {
             sendError(response, 400, "The planner record is invalid.");
             return;
         }
+        record.setRevision(requestedRevision);
 
-        if (!planner_.replaceRecord(date, record)) {
-            sendError(response, 400, "The planner record could not be applied.");
+        if (!planner_.replaceRecordIfNewer(date, record)) {
+            sendError(response, 409,
+                      "This planner snapshot is older than the saved information.");
             return;
         }
 

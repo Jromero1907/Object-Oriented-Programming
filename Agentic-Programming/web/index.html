@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Little Steps, a daily planner for a busy mind.">
+    <title>Little Steps</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="planner-shell">
+        <header class="page-header">
+            <div class="header-decoration decoration-left" aria-hidden="true">✦ ❀</div>
+            <div class="header-copy">
+                <p class="eyebrow">a gentle place to begin</p>
+                <h1>Little Steps <span aria-hidden="true">♡</span></h1>
+                <p class="subtitle">A daily planner for a busy mind</p>
+                <div class="tagline-banner">Simple steps. Less overwhelm. More focus.</div>
+            </div>
+            <div class="header-decoration decoration-right" aria-hidden="true">❀ ✦</div>
+            <div class="date-control">
+                <label for="planner-date">Planning for</label>
+                <input id="planner-date" name="planner-date" type="date">
+                <span id="preview-status" class="preview-status" role="status">Loading…</span>
+            </div>
+        </header>
+
+        <section class="planner-grid" aria-label="Daily planner sections">
+            <article class="planner-card morning-card">
+                <div class="card-heading">
+                    <span class="section-icon" aria-hidden="true">☼</span>
+                    <div>
+                        <p class="card-kicker">start softly</p>
+                        <h2>Morning Check-In</h2>
+                    </div>
+                </div>
+                <div class="check-list">
+                    <label class="check-row"><input type="checkbox" data-progress data-api-field="medicationTaken"><span>Medication or vitamins</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress data-api-field="hydrationChecked"><span>Drink some water</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress data-api-field="nutritionChecked"><span>Eat something nourishing</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress data-api-field="movementChecked"><span>Stretch or move</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress data-api-field="positiveMindsetChecked"><span>Choose a positive mindset</span></label>
+                </div>
+            </article>
+
+            <article class="planner-card priorities-card">
+                <div class="card-heading">
+                    <span class="section-icon" aria-hidden="true">♡</span>
+                    <div>
+                        <p class="card-kicker">keep it simple</p>
+                        <h2>Top Three Priorities</h2>
+                    </div>
+                </div>
+                <ol class="priority-list">
+                    <li><label for="priority-one">First little step</label><input id="priority-one" data-priority-index="0" type="text" placeholder="What matters most?"></li>
+                    <li><label for="priority-two">Second little step</label><input id="priority-two" data-priority-index="1" type="text" placeholder="One thing at a time"></li>
+                    <li><label for="priority-three">Third little step</label><input id="priority-three" data-priority-index="2" type="text" placeholder="Keep it doable"></li>
+                </ol>
+            </article>
+
+            <article class="planner-card must-do-card">
+                <div class="card-heading">
+                    <span class="section-icon" aria-hidden="true">✿</span>
+                    <div>
+                        <p class="card-kicker">gently important</p>
+                        <h2>Must Do Today</h2>
+                    </div>
+                </div>
+                <ul class="item-list" data-list="must-do-list">
+                    <li class="item-row"><label class="check-row"><input type="checkbox" data-progress><span>Make space for what matters</span></label><button class="icon-button delete-item" type="button" aria-label="Delete must do item">×</button></li>
+                    <li class="item-row"><label class="check-row"><input type="checkbox" data-progress><span>Take the next small step</span></label><button class="icon-button delete-item" type="button" aria-label="Delete must do item">×</button></li>
+                </ul>
+                <form class="inline-form add-item-form" data-list-target="must-do-list">
+                    <label class="sr-only" for="must-do-input">Add a must do item</label>
+                    <input id="must-do-input" type="text" placeholder="Add a must do..." maxlength="1000">
+                    <button class="add-button" type="submit" aria-label="Add must do item">+</button>
+                </form>
+            </article>
+
+            <article class="planner-card tasks-card">
+                <div class="card-heading card-heading-wide">
+                    <div>
+                        <p class="card-kicker">all the little things</p>
+                        <h2>Tasks and To-Do List</h2>
+                    </div>
+                    <span class="section-icon" aria-hidden="true">☑</span>
+                </div>
+                <div class="progress-wrap" aria-label="Task completion progress">
+                    <div class="progress-label"><span>today's progress</span><output id="task-progress-text">0%</output></div>
+                    <div class="progress-track"><div id="task-progress-bar" class="progress-bar" style="width: 0%"></div></div>
+                </div>
+                <ul id="task-list" class="item-list task-list">
+                    <li class="item-row"><label class="check-row"><input type="checkbox" data-progress><span>Begin with kindness</span></label><button class="icon-button delete-item" type="button" aria-label="Delete task">×</button></li>
+                    <li class="item-row"><label class="check-row"><input type="checkbox" data-progress><span>Give yourself a pause</span></label><button class="icon-button delete-item" type="button" aria-label="Delete task">×</button></li>
+                    <li class="item-row"><label class="check-row"><input type="checkbox" data-progress><span>Notice one thing you did well</span></label><button class="icon-button delete-item" type="button" aria-label="Delete task">×</button></li>
+                </ul>
+                <form class="inline-form add-item-form" data-list-target="task-list">
+                    <label class="sr-only" for="task-input">Add a task</label>
+                    <input id="task-input" type="text" placeholder="Add a task..." maxlength="1000">
+                    <button class="add-button" type="submit" aria-label="Add task">+</button>
+                </form>
+            </article>
+
+            <article class="planner-card brain-dump-card">
+                <div class="card-heading card-heading-wide">
+                    <div>
+                        <p class="card-kicker">make room in your mind</p>
+                        <h2>Brain Dump</h2>
+                    </div>
+                    <span class="section-icon" aria-hidden="true">☁</span>
+                </div>
+                <label class="sr-only" for="brain-dump">Brain dump notes</label>
+                <textarea id="brain-dump" class="paper-textarea" data-journal-field="brainDump" placeholder="Thoughts, ideas, reminders..."></textarea>
+                <p class="field-note">Nothing has to be neat here.</p>
+            </article>
+
+            <aside class="right-column" aria-label="Small daily trackers">
+                <article class="planner-card quick-wins-card">
+                    <div class="card-heading">
+                        <span class="section-icon" aria-hidden="true">✦</span>
+                        <div><p class="card-kicker">tiny victories</p><h2>Quick Wins</h2></div>
+                    </div>
+                    <ul class="item-list" data-list="quick-wins-list">
+                        <li class="item-row"><label class="check-row"><input type="checkbox" data-progress><span>Open the curtains</span></label><button class="icon-button delete-item" type="button" aria-label="Delete quick win">×</button></li>
+                        <li class="item-row"><label class="check-row"><input type="checkbox" data-progress><span>Take three deep breaths</span></label><button class="icon-button delete-item" type="button" aria-label="Delete quick win">×</button></li>
+                    </ul>
+                    <form class="inline-form add-item-form" data-list-target="quick-wins-list">
+                        <label class="sr-only" for="quick-win-input">Add a quick win</label>
+                        <input id="quick-win-input" type="text" placeholder="Add a quick win..." maxlength="1000">
+                        <button class="add-button" type="submit" aria-label="Add quick win">+</button>
+                    </form>
+                </article>
+
+                <article class="planner-card movement-card">
+                    <div class="card-heading">
+                        <span class="section-icon" aria-hidden="true">❧</span>
+                        <div><p class="card-kicker">move in a way that feels good</p><h2>Movement Tracker</h2></div>
+                    </div>
+                    <div class="check-list compact-list">
+                        <label class="check-row"><input type="checkbox" data-progress data-movement-field="walkingCompleted"><span>Walking</span></label>
+                        <label class="check-row"><input type="checkbox" data-progress data-movement-field="stretchingCompleted"><span>Stretching</span></label>
+                        <label class="check-row"><input type="checkbox" data-progress data-movement-field="workoutCompleted"><span>Workout</span></label>
+                    </div>
+                    <label class="sr-only" for="movement-note">Additional movement</label>
+                    <input id="movement-note" class="text-field" data-movement-additional type="text" placeholder="Other movement..." maxlength="1000">
+                </article>
+            </aside>
+
+            <article class="planner-card evening-card">
+                <div class="card-heading card-heading-wide">
+                    <div>
+                        <p class="card-kicker">close the day with care</p>
+                        <h2>Evening Reset</h2>
+                    </div>
+                    <span class="section-icon" aria-hidden="true">☾</span>
+                </div>
+                <div class="evening-grid">
+                    <div class="field-group"><label for="went-well">What went well?</label><textarea id="went-well" data-journal-field="wentWell" placeholder="Celebrate a bright spot..."></textarea></div>
+                    <div class="field-group"><label for="tomorrow-improvements">What could be gentler tomorrow?</label><textarea id="tomorrow-improvements" data-journal-field="improvementsTomorrow" placeholder="A small adjustment..."></textarea></div>
+                    <div class="field-group"><label for="accomplishments">What am I proud of?</label><textarea id="accomplishments" data-journal-field="accomplishments" placeholder="It all counts..."></textarea></div>
+                    <div class="field-group"><label for="tomorrow-priorities">Priorities for tomorrow</label><textarea id="tomorrow-priorities" data-journal-field="tomorrowPriorities" placeholder="Carry forward what matters..."></textarea></div>
+                </div>
+            </article>
+        </section>
+
+        <footer class="page-footer">
+            <p class="footer-motto">Progress, not perfection.</p>
+            <p>You don't have to do it all. Just do what you can.</p>
+            <span class="footer-sprig" aria-hidden="true">⌁ ❀ ⌁</span>
+        </footer>
+    </main>
+</body>
+</html>

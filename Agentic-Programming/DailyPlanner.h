@@ -16,10 +16,10 @@ public:
     bool save() const;
     StorageLoadResult lastLoadResult() const;
 
-    PlannerRecord* getOrCreateDate(const std::string& date);
-    const PlannerRecord* findDate(const std::string& date) const;
     bool copyRecord(const std::string& date, PlannerRecord& record) const;
     bool replaceRecord(const std::string& date, const PlannerRecord& record);
+    bool replaceRecordIfNewer(const std::string& date,
+                              const PlannerRecord& record);
 
     bool setMorningCheckIn(const std::string& date,
                            const MorningCheckIn& checkIn);
@@ -58,7 +58,7 @@ public:
                          const std::string& text);
 
 private:
-    PlannerRecord* mutableRecord(const std::string& date);
+    PlannerRecord* mutableRecordUnlocked(const std::string& date);
 
     DataStorage& storage_;
     std::map<std::string, PlannerRecord> records_;

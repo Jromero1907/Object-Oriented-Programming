@@ -1,5 +1,7 @@
 #include "PlannerRecord.h"
 
+#include <limits>
+
 bool MorningCheckIn::medicationTaken() const {
     return medicationTaken_;
 }
@@ -134,6 +136,20 @@ const std::string& PlannerRecord::date() const {
 
 void PlannerRecord::setDate(const std::string& dateValue) {
     date_ = dateValue;
+}
+
+std::uint64_t PlannerRecord::revision() const {
+    return revision_;
+}
+
+void PlannerRecord::setRevision(std::uint64_t revisionValue) {
+    revision_ = revisionValue;
+}
+
+void PlannerRecord::incrementRevision() {
+    if (revision_ < std::numeric_limits<std::uint64_t>::max()) {
+        ++revision_;
+    }
 }
 
 MorningCheckIn& PlannerRecord::morningCheckIn() {

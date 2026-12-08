@@ -631,3 +631,266 @@ website title, My Daily Focus Planner.
 All previously documented application features,
 technical requirements, and OOP principles remain
 unchanged.
+
+### 17. Website Implementation and Initial Validation
+
+The Little Steps application was expanded through
+five implementation milestones:
+
+1. Dependency setup.
+2. Planner data model and persistent storage.
+3. Local C++ web server and API.
+4. Website structure and pastel styling.
+5. Interactive functionality and automatic saving.
+
+#### Approved External Libraries
+
+- cpp-httplib v0.69.0
+- nlohmann/json v3.12.0
+
+Both libraries use MIT licensing. Their license
+notices and version information are included in
+the third_party directory.
+
+#### Human Programmer Validation
+
+The human programmer reviewed the website in Safari
+and approved the visual design, branding, color
+palette, typography, and layout.
+
+Thirteen manual checks were performed.
+
+- Total checks: 13
+- Passed: 9
+- Failed: 4
+- Success rate: 69.2%
+
+#### Failed Manual Checks
+
+1. Water Tracker functionality.
+2. Restoring information after refreshing.
+3. Saving and retrieving information by date.
+4. Restoring information after restarting the server.
+
+### 18. Evaluator and Tester Findings
+
+The Evaluator Agent reviewed the frontend and
+backend implementation.
+
+The evaluation determined that the application
+continues to demonstrate SRP and ISP.
+
+However, several reliability issues were identified.
+
+#### Confirmed Defects
+
+- Recursive mutex locking in DailyPlanner causes
+  certain backend mutation operations to deadlock.
+- Storage and website paths depend on the current
+  working directory.
+- The hard-coded server port prevents isolated
+  HTTP testing when port 8080 is occupied.
+
+#### Additional Concerns
+
+- Overlapping save requests may overwrite newer data.
+- Frontend snapshot validation requires improvement.
+- Save status may become inaccurate during rapid edits.
+- Water tracker persistence requires further testing.
+
+#### Tester Agent Results
+
+- Strict C++17 compilation: Passed.
+- Original Task Manager regression checks:
+  Reported successful, with one check not independently
+  executed.
+- Direct JSON storage and restoration: Passed.
+- Water mutation probe: Failed.
+- Morning mutation probe: Failed.
+- Journal mutation probe: Failed.
+
+Live HTTP and browser testing could not be completed
+because port 8080 was occupied.
+
+The unexecuted tests will not be considered passed
+until they have been successfully performed.
+
+The exact causes of all four failed manual checks
+have not yet been conclusively established.
+
+### 19. Revised Requirements and Approved Corrections
+
+The human programmer approves the following
+corrections to improve application reliability:
+
+1. Eliminate recursive mutex locking in DailyPlanner.
+2. Resolve storage and website paths independently
+   of the current working directory.
+3. Support a configurable server port while keeping
+   port 8080 as the default.
+4. Support isolated temporary data paths for testing.
+5. Prevent older save requests from overwriting
+   newer planner information.
+6. Strengthen frontend snapshot validation.
+7. Display Saved only when the latest changes have
+   been successfully saved.
+8. Verify water tracker functionality and persistence.
+9. Verify information restoration after refreshing.
+10. Verify separate storage for different dates.
+11. Verify information restoration after restarting.
+
+#### Human Programmer Design Decision
+
+The current website appearance has been approved.
+
+The Little Steps branding, pastel colors, typography,
+decorations, spacing, and layout must be preserved.
+
+The corrections will focus on functionality,
+reliability, validation, and persistent storage.
+
+The Developer Agent will implement the corrections.
+The Evaluator Agent will review the updated code.
+The Tester Agent will repeat the required tests.
+
+The human programmer will perform a final browser
+demonstration before approving the application.
+
+### 20. Additional Development Iterations
+
+Following the initial website evaluation and testing,
+the Developer Agent implemented several reliability
+and persistence corrections.
+
+#### Implemented Corrections
+
+- Eliminated recursive mutex locking.
+- Implemented executable-relative application paths.
+- Added configurable server ports.
+- Added isolated data paths for testing.
+- Implemented revision-based save protection.
+- Improved frontend and backend validation.
+- Removed unsafe public raw-pointer access.
+- Corrected an undefined JavaScript variable.
+- Improved API error messages.
+- Improved automatic saving status handling.
+- Reduced duplicate save requests.
+
+The Evaluator and Tester agents reviewed and tested
+the application throughout these development
+iterations.
+
+### 21. Updated Testing Results
+
+The independent Tester Agent reported the following
+results after the major reliability corrections:
+
+| Test Category | Passed | Failed |
+| --- | --- | --- |
+| Original Task Manager | 17 | 0 |
+| Backend and Storage | 12 | 0 |
+| HTTP API | 8 | 0 |
+| Total Executed Tests | 37 | 0 |
+
+All 37 executed tests passed during this testing round.
+
+Browser and JavaScript runtime testing could not
+be completed in the agent's execution environment.
+
+Additional corrections were implemented following
+these tests. The previous automated test results
+do not represent complete verification of every
+subsequent change.
+
+The human programmer performed additional manual
+testing using Safari.
+
+### 22. Revised Application Scope
+
+The human programmer approved the removal of the
+Water Tracker from the website after repeated
+browser interaction issues.
+
+The Little Steps interface contains eight
+planner sections:
+
+1. Morning Check-In
+2. Top Three Priorities
+3. Must Do Today
+4. Tasks and To-Do List
+5. Brain Dump
+6. Quick Wins
+7. Movement Tracker
+8. Evening Reset
+
+Backend water-related fields were retained to
+preserve compatibility with existing JSON records.
+
+The approved pastel color palette, typography,
+branding, and responsive layout were preserved.
+
+This revised scope supersedes the original
+nine-section website design.
+
+### 23. Known Limitations and Future Improvements
+
+Although independent backend and HTTP persistence
+tests passed, browser-based automatic saving and
+restoration remain inconsistent.
+
+Additional manual testing identified revision
+conflicts and unsuccessful restoration after
+refreshing the website.
+
+Several corrections have been implemented, but the
+browser persistence issue remains under investigation.
+
+#### Potential Improvements
+
+- Resolve remaining browser persistence issues.
+- Improve frontend revision synchronization.
+- Expand automated browser testing.
+- Verify automatic saving during rapid edits.
+- Improve recovery of unsaved information.
+
+These limitations are documented rather than
+reporting unverified functionality as successful.
+
+### 24. Conclusion
+
+Little Steps began as a console-based C++ Task
+Manager and evolved into a graphical, web-based
+daily planner following instructor feedback.
+
+The application demonstrates Object-Oriented
+Programming, encapsulation, the Single Responsibility
+Principle (SRP), and the Interface Segregation
+Principle (ISP).
+
+The original console application was preserved
+while the project was expanded to include a local
+C++ web server, HTTP API, JSON data storage, and
+an interactive HTML, CSS, and JavaScript interface.
+
+Three specialized AI coding agents worked under
+the supervision of the human programmer to
+implement, evaluate, and test the application.
+
+The human programmer directed the architecture,
+approved implementation plans, evaluated the
+website design, performed manual testing, and
+approved changes throughout multiple development
+iterations.
+
+This project demonstrates the importance of clear
+requirements, specialized agent responsibilities,
+iterative development, independent testing, and
+human oversight in AI-assisted programming.
+
+**Little Steps**
+
+*A daily planner for a busy mind.*
+
+Simple steps. Less overwhelm. More focus.
+
+Progress, not perfection.

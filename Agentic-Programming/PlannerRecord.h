@@ -4,6 +4,7 @@
 #include "TaskManager.h"
 
 #include <array>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -85,6 +86,9 @@ public:
 
     const std::string& date() const;
     void setDate(const std::string& dateValue);
+    std::uint64_t revision() const;
+    void setRevision(std::uint64_t revisionValue);
+    void incrementRevision();
 
     MorningCheckIn& morningCheckIn();
     const MorningCheckIn& morningCheckIn() const;
@@ -109,6 +113,7 @@ public:
 
 private:
     std::string date_;
+    std::uint64_t revision_ = 0;
     MorningCheckIn morningCheckIn_;
     std::array<std::string, 3> topThreePriorities_;
     std::vector<ChecklistItem> mustDoToday_;
